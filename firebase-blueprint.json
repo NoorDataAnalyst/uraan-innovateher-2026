@@ -1,0 +1,96 @@
+{
+  "collections": {
+    "users": {
+      "description": "Authenticated platform user metadata with role-based access control.",
+      "fields": ["id", "displayName", "email", "role", "language", "generalLocation", "ageConfirmed", "privacyConsent", "accountStatus", "deletionRequested", "discreetTabTitle", "notificationPrefs", "createdAt"]
+    },
+    "beneficiaryProfiles": {
+      "description": "Minimal confidential profile for beneficiaries without national ID or exact addresses.",
+      "fields": ["userId", "preferredLanguage", "generalLocation", "preferredGoals", "voluntaryIncomePKR", "incomeMilestoneNote", "updatedAt"]
+    },
+    "assessments": {
+      "description": "Confidential multi-step needs assessment records owned by the beneficiary.",
+      "fields": ["id", "userId", "educationLevel", "generalLocation", "dependentChildren", "employmentStatus", "dailyLearningHours", "hasIndependentIncome", "needsImmediateFinancialAid", "hasSmartphone", "internetAccess", "supportTypesHelpful", "existingSkills", "learningInterests", "supportRequirements", "immediateSafetyFlag", "updatedAt"]
+    },
+    "personalizedPlans": {
+      "description": "AI-generated personalized empowerment plans grounded in verified platform courses.",
+      "fields": ["id", "userId", "generatedAt", "source", "summaryEn", "summaryUr", "recommendedSkills", "recommendedCourses", "estimatedDuration", "requiredResources", "employmentPathways", "homeBasedBusinessIdeas", "incomeGeneratingOpportunities", "relevantAssistancePrograms", "suggestedNextSteps", "suitabilityExplanations", "disclaimer", "personalNotes"]
+    },
+    "assistanceApplications": {
+      "description": "Private financial assistance applications reviewed only by authorized administrators.",
+      "fields": ["id", "userId", "preferredName", "generalLocation", "assistanceType", "needsExplanation", "dependentsCount", "urgencyLevel", "estimatedAmountPKR", "approvedAmountPKR", "distributedAmountPKR", "preferredContactMethod", "status", "decisionReason", "appealNote", "adminMessages", "createdAt", "updatedAt"]
+    },
+    "donors": {
+      "description": "Donor accounts isolated from all beneficiary PII.",
+      "fields": ["userId", "displayName", "preferredCauses", "createdAt"]
+    },
+    "campaigns": {
+      "description": "Aggregated assistance funding campaigns visible to donors and the public.",
+      "fields": ["id", "title", "category", "description", "goalPKR", "pledgedPKR", "disbursedPKR", "beneficiariesTarget", "status", "isDemoData", "createdAt"]
+    },
+    "pledges": {
+      "description": "Simulated donor pledge records linked only to campaigns, never individual beneficiaries.",
+      "fields": ["id", "donorId", "donorDisplayName", "campaignId", "campaignTitle", "amountPKR", "note", "status", "isSimulated", "createdAt"]
+    },
+    "organizations": {
+      "description": "NGO and support organization profiles with admin verification status.",
+      "fields": ["id", "ownerUserId", "name", "registrationType", "city", "description", "focusAreas", "contactEmail", "contactPhone", "website", "verificationStatus", "programs", "referrals", "isDemoData", "createdAt"]
+    },
+    "organizationVerifications": {
+      "description": "Administrative verification audit trail for NGO approvals and suspensions.",
+      "fields": ["id", "organizationId", "reviewedBy", "status", "notes", "reviewedAt"]
+    },
+    "courses": {
+      "description": "Structured digital, vocational, and entrepreneurship courses.",
+      "fields": ["id", "title", "titleUr", "category", "subcategory", "difficulty", "estimatedDuration", "description", "descriptionUr", "learningObjectives", "published", "createdAt"]
+    },
+    "courseModules": {
+      "description": "Subcollection or embedded modules within courses.",
+      "fields": ["id", "courseId", "title", "order"]
+    },
+    "lessons": {
+      "description": "Bilingual English/Urdu lessons with practical exercises.",
+      "fields": ["id", "moduleId", "title", "titleUr", "durationMinutes", "contentEn", "contentUr", "practicalExercise", "practicalExerciseUr"]
+    },
+    "enrollments": {
+      "description": "Beneficiary course enrollment and completed lesson tracking.",
+      "fields": ["id", "userId", "courseId", "completedLessonIds", "quizScore", "quizPassed", "enrolledAt", "updatedAt"]
+    },
+    "quizResults": {
+      "description": "Course assessment attempts owned by enrolled beneficiaries.",
+      "fields": ["id", "userId", "courseId", "score", "passed", "submittedAt"]
+    },
+    "certificates": {
+      "description": "Uraan platform completion certificates (non-accredited).",
+      "fields": ["id", "userId", "courseId", "certificateCode", "issuedAt"]
+    },
+    "opportunities": {
+      "description": "Employment, freelancing, and home-based business opportunity listings.",
+      "fields": ["id", "title", "employer", "category", "description", "requiredSkills", "experienceLevel", "workType", "location", "compensationInfo", "applicationInstructions", "applicationLink", "verificationStatus", "isDemoData", "reportedCount", "createdAt"]
+    },
+    "savedOpportunities": {
+      "description": "Private bookmarked opportunities for each beneficiary.",
+      "fields": ["id", "userId", "opportunityId", "savedAt"]
+    },
+    "supportResources": {
+      "description": "Verified official helplines and administrator-managed support organizations.",
+      "fields": ["id", "name", "category", "description", "servicesOffered", "generalLocation", "contactDetails", "officialWebsite", "availabilityInfo", "verificationStatus", "isEmergency", "createdAt"]
+    },
+    "notifications": {
+      "description": "Discreet, non-revealing in-app notifications per user.",
+      "fields": ["id", "userId", "title", "body", "category", "read", "createdAt"]
+    },
+    "chatSessions": {
+      "description": "Private Uraan Assistant conversation history owned by the user.",
+      "fields": ["id", "userId", "messages", "updatedAt"]
+    },
+    "impactMetrics": {
+      "description": "Aggregated non-identifying platform impact metrics with small-cell suppression.",
+      "fields": ["id", "totalBeneficiaries", "enrolledLearners", "coursesCompleted", "applicationsApproved", "updatedAt"]
+    },
+    "adminActions": {
+      "description": "Immutable audit log of sensitive administrative actions.",
+      "fields": ["id", "adminUserId", "adminLabel", "actionType", "targetType", "targetId", "summary", "createdAt"]
+    }
+  }
+}

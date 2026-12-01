@@ -1,0 +1,117 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && userRole() == 'admin';
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Users: only owner or admin can read; users cannot self-promote to admin
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) && request.resource.data.role in ['beneficiary', 'donor', 'ngo'];
+      allow update: if (isOwner(userId) && request.resource.data.role == resource.data.role) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Beneficiary private collections: strictly owner + admin only; donors NEVER allowed
+    match /beneficiaryProfiles/{userId} {
+      allow read, write: if isOwner(userId) || isAdmin();
+    }
+
+    match /assessments/{docId} {
+      allow read, write: if (isSignedIn() && resource.data.userId == request.auth.uid)
+        || (isSignedIn() && request.resource.data.userId == request.auth.uid)
+        || isAdmin();
+    }
+
+    match /personalizedPlans/{docId} {
+      allow read, write: if (isSignedIn() && resource.data.userId == request.auth.uid)
+        || (isSignedIn() && request.resource.data.userId == request.auth.uid)
+        || isAdmin();
+    }
+
+    match /assistanceApplications/{docId} {
+      allow read: if (isSignedIn() && resource.data.userId == request.auth.uid) || isAdmin();
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid && request.resource.data.status in ['Draft', 'Submitted'];
+      allow update: if (isSignedIn() && resource.data.userId == request.auth.uid && request.resource.data.userId == resource.data.userId) || isAdmin();
+      allow delete: if false;
+    }
+
+    match /enrollments/{docId} {
+      allow read, write: if (isSignedIn() && (resource.data.userId == request.auth.uid || request.resource.data.userId == request.auth.uid)) || isAdmin();
+    }
+
+    match /savedOpportunities/{docId} {
+      allow read, write: if (isSignedIn() && (resource.data.userId == request.auth.uid || request.resource.data.userId == request.auth.uid)) || isAdmin();
+    }
+
+    match /notifications/{docId} {
+      allow read, update: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create, delete: if isAdmin();
+    }
+
+    match /chatSessions/{docId} {
+      allow read, write: if (isSignedIn() && (resource.data.userId == request.auth.uid || request.resource.data.userId == request.auth.uid)) || isAdmin();
+    }
+
+    // Donor campaigns & pledges (donor data isolated from beneficiaries)
+    match /campaigns/{campaignId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /pledges/{pledgeId} {
+      allow read: if (isSignedIn() && resource.data.donorId == request.auth.uid) || isAdmin();
+      allow create: if isSignedIn() && userRole() == 'donor' && request.resource.data.donorId == request.auth.uid && request.resource.data.isSimulated == true;
+      allow update, delete: if isAdmin();
+    }
+
+    // NGO Organizations: public sees only Verified organizations; owners manage their own
+    match /organizations/{orgId} {
+      allow read: if resource.data.verificationStatus == 'Verified'
+        || (isSignedIn() && resource.data.ownerUserId == request.auth.uid)
+        || isAdmin();
+      allow create: if isSignedIn() && userRole() == 'ngo' && request.resource.data.ownerUserId == request.auth.uid && request.resource.data.verificationStatus == 'Pending';
+      allow update: if (isSignedIn() && resource.data.ownerUserId == request.auth.uid && request.resource.data.verificationStatus == resource.data.verificationStatus) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Public catalog collections managed by Admin
+    match /courses/{courseId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /opportunities/{oppId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /supportResources/{resId} {
+      allow read: if resource.data.verificationStatus != 'Suspended' || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /impactMetrics/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /adminActions/{actionId} {
+      allow read, create: if isAdmin();
+      allow update, delete: if false;
+    }
+  }
+}

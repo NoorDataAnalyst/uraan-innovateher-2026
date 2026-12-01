@@ -1,0 +1,8 @@
+{
+  "name": "Uraan – From Survival to Self-Reliance",
+  "description": "A confidential digital empowerment platform supporting women in Pakistan with AI-personalized learning pathways, skills training, verified support resources, livelihood opportunities, and financial assistance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

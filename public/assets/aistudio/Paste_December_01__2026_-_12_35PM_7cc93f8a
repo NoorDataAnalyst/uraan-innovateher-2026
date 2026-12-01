@@ -1,0 +1,1082 @@
+# PROJECT: URAAN – FROM SURVIVAL TO SELF-RELIANCE
+
+## 1. YOUR ROLE
+
+Act as a senior full-stack software engineer, AI product architect, UI/UX designer, cybersecurity specialist, database engineer, and social-impact product strategist.
+
+Build a complete, functional, responsive, AI-powered web application called **Uraan – From Survival to Self-Reliance**.
+
+Do not create just a landing page, static prototype, or UI mockup. Build a working full-stack MVP with functional user flows, authentication, data persistence, role-based dashboards, AI-powered features, forms, validations, and administrative functionality.
+
+Make sensible product and technical decisions independently. Do not stop after presenting a plan or asking for approval. Implement the complete application.
+
+If a particular external service requires API credentials, create a working demo mode with clearly identified sample data and a configurable integration point. Never pretend an unavailable integration is operational.
+
+---
+
+# 2. PRODUCT VISION
+
+Uraan is a digital empowerment ecosystem designed to support women experiencing domestic abuse, financial dependency, economic vulnerability, or difficult family circumstances.
+
+In Pakistan, many women face barriers to financial independence because they lack personal income, employment opportunities, professional skills, financial resources, childcare support, or access to reliable assistance.
+
+Uraan aims to help women move towards a more financially independent future by connecting them with:
+
+1. Financial and emergency assistance.
+2. Skills development and vocational training.
+3. AI-powered personalized learning pathways.
+4. Employment and freelancing opportunities.
+5. Home-based business opportunities.
+6. Verified support organizations and legal assistance referrals.
+7. Mentorship and community support.
+
+The platform must be compassionate, confidential, accessible, culturally appropriate, and easy to use for women with different educational backgrounds.
+
+### Mission
+
+To help women access resources, develop income-generating skills, and build independent livelihoods for themselves and their children.
+
+### Core philosophy
+
+Uraan must empower women rather than make decisions for them.
+
+Never pressure a woman to leave her household, disclose abuse, report a family member, or follow a particular life decision.
+
+Financial independence, personal agency, dignity, safety, and informed choice must remain central to the platform.
+
+---
+
+# 3. TARGET USERS AND USER ROLES
+
+Create four distinct user roles with separate permissions and dashboards.
+
+### A. Beneficiary / Woman User
+
+Women seeking financial assistance, skill development, employment opportunities, or support resources.
+
+They should be able to:
+- Register and securely log in.
+- Create a minimal personal profile.
+- Complete a needs assessment.
+- Receive personalized AI recommendations.
+- Apply for financial assistance.
+- Access learning resources.
+- Track their learning progress.
+- Explore employment opportunities.
+- Save opportunities.
+- Access support resources.
+- Monitor their progress towards financial independence.
+
+Do not require a user to disclose domestic abuse to access educational or employment features.
+
+### B. Donor
+
+Individuals interested in supporting women through financial assistance.
+
+They should be able to:
+- Register and log in.
+- View aggregated funding needs.
+- Explore assistance campaigns.
+- View funding progress.
+- Pledge support through a simulated demo workflow.
+- View their pledge history.
+- Access impact summaries.
+
+Donors must never see beneficiaries' identities, private applications, addresses, abuse disclosures, or personal circumstances.
+
+### C. NGO / Support Organization
+
+Registered support organizations that can manage their organizational profile and assistance opportunities.
+
+They should be able to:
+- Register an organization.
+- Submit organizational details for administrator approval.
+- Create assistance programs.
+- Add training programs.
+- Publish available services.
+- Manage incoming referrals where authorized.
+- Update program availability.
+
+Unapproved organizations must not appear as verified organizations.
+
+### D. Administrator
+
+A secure administrative dashboard with the ability to:
+
+- Review beneficiary assistance applications.
+- Approve, reject, or request additional information.
+- Manage users and user roles.
+- Review NGO verification requests.
+- Approve or reject organizations.
+- Manage learning courses.
+- Manage job listings.
+- Manage support resources.
+- Manage assistance campaigns.
+- Monitor platform statistics.
+- Review reports and flagged content.
+- Manage AI-generated content and platform settings.
+
+Use role-based access control throughout the application.
+
+Never allow a user to access another user's private dashboard or records.
+
+---
+
+# 4. APPLICATION STRUCTURE
+
+Create the following pages and routes.
+
+## Public pages
+
+1. Home
+2. About Uraan
+3. How It Works
+4. Learn to Earn
+5. Opportunities
+6. Support Resources
+7. Financial Assistance
+8. NGO and Partner Organizations
+9. Contact
+10. Login
+11. Register
+12. Privacy and Safety
+13. Terms and Conditions
+
+## Beneficiary dashboard
+
+1. Dashboard Overview
+2. My Profile
+3. Needs Assessment
+4. My Personalized Plan
+5. Financial Assistance
+6. My Applications
+7. Learn to Earn
+8. My Learning Progress
+9. Find Opportunities
+10. Saved Opportunities
+11. Support Resources
+12. Progress Tracker
+13. Account and Privacy Settings
+
+## Donor dashboard
+
+1. Overview
+2. Assistance Campaigns
+3. My Pledges
+4. Impact Dashboard
+5. Profile and Settings
+
+## NGO dashboard
+
+1. Organization Overview
+2. Organization Profile
+3. Verification Status
+4. Assistance Programs
+5. Training Programs
+6. Service Listings
+7. Referral Management
+
+## Administrator dashboard
+
+1. Platform Overview
+2. Beneficiary Management
+3. Assistance Applications
+4. Donor Management
+5. NGO Verification
+6. Campaign Management
+7. Course Management
+8. Job and Opportunity Management
+9. Support Resource Management
+10. Reports and Analytics
+11. Content Management
+12. Platform Settings
+
+---
+
+# 5. FEATURE 1: SAFE REGISTRATION AND ONBOARDING
+
+Build a simple, welcoming registration experience.
+
+Registration fields:
+
+- Full name or preferred display name.
+- Email address.
+- Password.
+- Preferred language.
+- General location (optional).
+- Age confirmation (18+ for the beneficiary demo).
+- Consent to privacy policy.
+
+Do not request national identity card numbers, exact home addresses, children's full names, photographs, or unnecessary sensitive information.
+
+Allow beneficiaries to use a discreet display name.
+
+After registration, guide the user through an optional needs assessment.
+
+### Important safety functionality
+
+Implement:
+
+- A discreet Quick Exit button that immediately navigates away from the Uraan interface.
+- A neutral page title where feasible.
+- No revealing push notifications or email subject lines.
+- No public beneficiary profiles.
+- No public display of application status or sensitive personal details.
+- Clear privacy explanations.
+- Session logout.
+- Account deletion request functionality.
+- Data minimization.
+- Secure authentication and authorization.
+
+Explain that Quick Exit cannot erase browser history, downloads, network logs, or monitoring software.
+
+Do not claim the application guarantees anonymity or complete safety.
+
+If a user indicates immediate danger, provide a discreet route to locally verified emergency and protection resources. Do not attempt to conduct an automated rescue operation.
+
+---
+
+# 6. FEATURE 2: INTELLIGENT NEEDS ASSESSMENT
+
+Build a multi-step assessment form with a progress indicator.
+
+Collect only information necessary to personalize assistance.
+
+Assessment sections:
+
+### Personal circumstances
+- Education level.
+- General location.
+- Number of dependent children (optional).
+- Current employment status.
+- Available learning time.
+
+### Financial circumstances
+- Does the user currently have independent income?
+- Does the user need immediate financial assistance?
+- Does the user have access to a smartphone?
+- Does the user have internet access?
+- What type of support would be helpful?
+
+### Existing skills
+Allow multiple selections:
+- Teaching.
+- Sewing and embroidery.
+- Cooking and baking.
+- Graphic design.
+- Writing and content creation.
+- Digital marketing.
+- Data entry.
+- Computer skills.
+- Social media management.
+- Communication.
+- Entrepreneurship.
+- Other.
+
+### Interests
+Allow users to choose skills they want to learn.
+
+### Support requirements
+- Financial assistance.
+- Skills development.
+- Employment.
+- Home-based business.
+- Legal guidance.
+- Psychological support.
+- Shelter information.
+- Childcare resources.
+- General guidance.
+
+Allow users to skip sensitive questions.
+
+On submission, save the assessment securely and generate personalized recommendations.
+
+---
+
+# 7. FEATURE 3: AI-POWERED PERSONALIZED EMPOWERMENT ENGINE
+
+This is one of the most important features.
+
+Integrate the Google Gemini API for intelligent recommendations.
+
+Create an AI-powered recommendation engine that considers:
+
+- Education.
+- Existing skills.
+- Learning interests.
+- Available daily time.
+- Internet and device accessibility.
+- Employment preferences.
+- Financial needs.
+- General location.
+
+Generate a personalized empowerment plan.
+
+The plan should include:
+
+1. Recommended skills to learn.
+2. Suitable beginner courses.
+3. Estimated learning duration.
+4. Required resources.
+5. Suitable employment pathways.
+6. Relevant home-based business ideas.
+7. Potential income-generating opportunities.
+8. Relevant assistance programs.
+9. Suggested next steps.
+
+### Example
+
+A fictional woman:
+
+- Education: Matriculation.
+- Existing skills: Sewing.
+- Children: Two.
+- Available time: Three hours daily.
+- Internet: Smartphone access.
+- Income: No independent income.
+
+The AI might recommend:
+
+- Beginner digital marketing training in Urdu.
+- Home-based tailoring business guidance.
+- Basic online selling skills.
+- Suitable vocational training programs.
+- Relevant small-business mentorship.
+
+### AI response requirements
+
+- Use simple English.
+- Support Urdu where possible.
+- Avoid complicated terminology.
+- Provide actionable, realistic suggestions.
+- Explain why each recommendation is suitable.
+- Avoid guaranteeing income or employment.
+- Never invent available grants, scholarships, jobs, donors, or organizations.
+- Clearly distinguish general suggestions from verified opportunities.
+
+Provide a regenerate recommendations feature.
+
+Allow users to save and update their personalized plan.
+
+---
+
+# 8. FEATURE 4: LEARN TO EARN – SKILLS DEVELOPMENT
+
+Create a functional learning management section.
+
+Organize courses into categories.
+
+### Digital skills
+- Computer fundamentals.
+- Microsoft Excel.
+- Digital marketing.
+- Graphic design.
+- Content writing.
+- Social media management.
+- Freelancing.
+- Virtual assistance.
+- Data entry.
+- Basic programming.
+
+### Vocational skills
+- Sewing.
+- Embroidery.
+- Baking.
+- Cooking.
+- Handmade products.
+- Beauty and personal care entrepreneurship.
+
+### Entrepreneurship
+- Starting a small business.
+- Business planning.
+- Pricing products.
+- Customer communication.
+- Social media selling.
+- Basic financial management.
+
+Each course must contain:
+
+- Course title.
+- Description.
+- Category.
+- Difficulty level.
+- Estimated duration.
+- Learning objectives.
+- Modules.
+- Lessons.
+- Practical exercises.
+- Completion status.
+- Progress percentage.
+
+Create at least 10 sample courses with meaningful learning content.
+
+Include beginner-friendly lessons in simple English and Urdu where feasible.
+
+Users must be able to:
+
+- Enroll in a course.
+- Open lessons.
+- Mark lessons as completed.
+- Complete quizzes.
+- Track progress.
+- Resume learning.
+- Earn a completion certificate generated by the application.
+
+Certificates must be clearly identified as Uraan platform completion certificates, not accredited qualifications.
+
+Do not use empty lesson pages or placeholder buttons.
+
+---
+
+# 9. FEATURE 5: EMPLOYMENT AND INCOME OPPORTUNITIES
+
+Create a searchable opportunity marketplace.
+
+Categories:
+
+- Remote jobs.
+- Freelancing.
+- Part-time jobs.
+- Work-from-home opportunities.
+- Internships.
+- Vocational work.
+- Small-business opportunities.
+
+Each listing must contain:
+
+- Opportunity title.
+- Organization or employer.
+- Description.
+- Required skills.
+- Experience level.
+- Work type.
+- Location.
+- Compensation information, if verified.
+- Application instructions.
+- Application link, if available.
+- Verification status.
+
+Implement:
+
+- Search.
+- Category filters.
+- Location filters.
+- Skill-based filters.
+- Save opportunity.
+- Apply or view application instructions.
+- Report suspicious listings.
+
+Create sample listings for demonstration and visibly mark them as DEMO DATA.
+
+Do not represent invented jobs as verified employment opportunities.
+
+Allow administrators to add and approve real listings.
+
+Include basic scam awareness guidance to help users identify fraudulent job offers.
+
+Never charge users to access job listings or apply for opportunities.
+
+---
+
+# 10. FEATURE 6: FINANCIAL ASSISTANCE AND DONOR SYSTEM
+
+Build a financial assistance module with two sides.
+
+### Beneficiary side
+
+Women can submit an assistance application.
+
+Application fields:
+
+- Preferred name.
+- General location.
+- Type of assistance required.
+- Short explanation of needs.
+- Number of dependents (optional).
+- Urgency level.
+- Estimated assistance amount.
+- Preferred contact method.
+
+Do not publicly display application details.
+
+Application statuses:
+
+- Draft.
+- Submitted.
+- Under Review.
+- Additional Information Required.
+- Approved.
+- Rejected.
+- Completed.
+
+Allow beneficiaries to:
+
+- Submit applications.
+- Save drafts.
+- Track application status.
+- View administrator messages.
+- Receive explanations of decisions.
+- Withdraw applications.
+
+### Donor side
+
+Create an assistance campaign marketplace.
+
+Donors can:
+
+- Browse campaigns.
+- View funding goals.
+- View funding progress.
+- Make simulated pledges.
+- View pledge history.
+
+### Administrative side
+
+Administrators can:
+
+- Review applications.
+- Approve or reject requests.
+- Set approved assistance amounts.
+- Create funding campaigns.
+- Record funds received and distributed.
+- Monitor funding gaps.
+
+### Important implementation requirement
+
+For the hackathon MVP, implement a simulated donation and pledge workflow.
+
+Do not collect real money or payment card information.
+
+Do not imply that money has been transferred when only a simulated pledge has been created.
+
+Design the system so a legitimate payment provider can be integrated in the future.
+
+Donors must not be able to select or directly contact vulnerable beneficiaries.
+
+---
+
+# 11. FEATURE 7: SUPPORT RESOURCES AND ORGANIZATIONS
+
+Build a dedicated support directory.
+
+Categories:
+
+- Women's protection organizations.
+- Legal aid.
+- Domestic violence support.
+- Emergency assistance.
+- Shelters.
+- Psychological counselling.
+- Healthcare.
+- Vocational training.
+- Childcare assistance.
+
+Each resource should display:
+
+- Organization name.
+- Description.
+- Services offered.
+- General location.
+- Contact details.
+- Official website.
+- Availability information where verified.
+- Verification status.
+
+Allow users to filter resources by category and location.
+
+Administrators must be able to add, update, verify, suspend, or remove listings.
+
+Do not fabricate organizations, phone numbers, addresses, helplines, or service availability.
+
+Seed the application with a small set of authoritative resources only where their information can be verified. Otherwise provide administrator-managed empty states and clearly labelled sample entries.
+
+Include a dedicated emergency resources page.
+
+---
+
+# 12. FEATURE 8: AI LEARNING AND EMPOWERMENT ASSISTANT
+
+Integrate a Gemini-powered chatbot named Uraan Assistant.
+
+The chatbot should help women:
+
+- Understand platform features.
+- Explore suitable skills.
+- Understand how freelancing works.
+- Learn about starting a small business.
+- Understand employment opportunities.
+- Create beginner learning plans.
+- Improve resumes.
+- Prepare for interviews.
+- Understand basic budgeting.
+- Explore general support resources.
+
+### Chatbot behavior
+
+- Friendly and respectful.
+- Non-judgmental.
+- Simple language.
+- Urdu and English support.
+- Beginner-friendly explanations.
+- Step-by-step guidance.
+
+### Critical boundaries
+
+The chatbot must not:
+
+- Diagnose mental or physical health conditions.
+- Provide definitive legal advice.
+- Tell women to leave or remain in abusive households.
+- Make decisions about emergency risk on behalf of the user.
+- Guarantee financial assistance.
+- Guarantee jobs or income.
+- Invent support organizations or legal provisions.
+
+For domestic abuse disclosures, respond empathetically, prioritize the user's immediate safety, and direct them to appropriate human support and verified resources.
+
+Make it clear that the AI assistant is not a substitute for qualified professionals.
+
+Do not send sensitive assessment data or private beneficiary records to Gemini unnecessarily. Use only the minimum context required for the specific request.
+
+---
+
+# 13. FEATURE 9: PROGRESS AND IMPACT DASHBOARD
+
+Create a personalized beneficiary dashboard.
+
+Show:
+
+- Profile completion.
+- Active courses.
+- Course completion percentage.
+- Skills acquired.
+- Saved opportunities.
+- Applications submitted.
+- Assistance status.
+- Completed learning milestones.
+- Income progress, if voluntarily provided.
+
+Create an empowerment journey:
+
+START → ASSESSMENT → PERSONALIZED PLAN → SKILLS DEVELOPMENT → OPPORTUNITY DISCOVERY → INCOME GENERATION.
+
+Use clear progress visualizations.
+
+Never display a woman's sensitive circumstances publicly.
+
+### Administrator impact analytics
+
+Display aggregated statistics:
+
+- Total registered beneficiaries.
+- Women enrolled in courses.
+- Courses completed.
+- Assistance applications.
+- Applications approved.
+- Active learning programs.
+- Opportunities published.
+- Opportunities accessed.
+- Voluntarily reported income milestones.
+
+Use charts and meaningful metrics.
+
+Exclude small-group breakdowns that could identify individual beneficiaries.
+
+Clearly distinguish actual outcomes from demo or simulated statistics.
+
+---
+
+# 14. FEATURE 10: NOTIFICATIONS AND COMMUNICATION
+
+Build an in-app notification system.
+
+Notify users about:
+
+- Application status changes.
+- Course enrollment.
+- Lesson completion.
+- New relevant opportunities.
+- Personalized recommendations.
+- Administrative messages.
+
+Allow users to manage notification preferences.
+
+Never send revealing notifications about abuse, shelters, legal assistance, or sensitive applications.
+
+Do not send emails or SMS unless the user explicitly opts in and an appropriate provider is configured.
+
+---
+
+# 15. TECHNICAL ARCHITECTURE
+
+Use a modern, maintainable full-stack architecture.
+
+Preferred stack:
+
+Frontend:
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Modern component architecture.
+- Responsive layouts.
+- Lucide icons.
+
+Backend:
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Security Rules.
+- Firebase Storage only when necessary.
+
+AI:
+- Google Gemini API.
+- Secure server-side API integration.
+- Environment variables for credentials.
+
+Charts:
+- Recharts or an equivalent React chart library.
+
+Routing:
+- React Router.
+
+Forms:
+- Proper validation.
+- Helpful error messages.
+- Accessible input components.
+
+If Firebase credentials are not available, implement a functional local demo mode using persistent browser storage, with a clear separation between demo and production data.
+
+Do not expose API keys in frontend source code.
+
+Do not rely on frontend-only role checks. Enforce permissions on the backend and in database security rules.
+
+Create reusable components and maintainable folder structures.
+
+Include a README with complete setup instructions.
+
+---
+
+# 16. UI/UX DESIGN SYSTEM
+
+The platform should look like a professional, trustworthy, modern social-impact technology product.
+
+It should NOT look like a generic AI-generated dashboard or a basic school project.
+
+### Brand identity
+
+Name: Uraan
+
+Tagline: From Survival to Self-Reliance.
+
+Brand personality:
+- Hopeful.
+- Empowering.
+- Trustworthy.
+- Compassionate.
+- Professional.
+- Inclusive.
+
+### Color palette
+
+Use a sophisticated, calming visual identity:
+
+- Deep plum: #45243D
+- Muted purple: #79577F
+- Soft lavender: #F1EAF3
+- Warm cream: #FAF7F2
+- Muted sage: #A9B8A2
+- Charcoal: #34313A
+- White: #FFFFFF
+
+Use colors consistently.
+
+### Typography
+
+Use a modern readable font such as Inter.
+
+Support Urdu typography using an appropriate Urdu-compatible font and right-to-left layouts where Urdu content is displayed.
+
+### Design requirements
+
+- Clean layouts.
+- Generous whitespace.
+- Consistent spacing.
+- Rounded cards.
+- Subtle shadows.
+- Professional navigation.
+- Clear buttons.
+- Accessible contrast.
+- Meaningful empty states.
+- Loading indicators.
+- Success and error feedback.
+- Consistent iconography.
+- Mobile-first responsiveness.
+
+Avoid:
+- Excessive gradients.
+- Excessive animations.
+- Overcrowded dashboards.
+- Unnecessary decorative elements.
+- Childish illustrations.
+- Excessive pink colors.
+- Fake statistics.
+- Non-functional interface elements.
+
+Create a beautiful public landing page with:
+
+1. Navigation bar.
+2. Hero section.
+3. Clear mission statement.
+4. How Uraan works.
+5. Five core service areas.
+6. Learn to Earn section.
+7. AI empowerment section.
+8. Support and partnership section.
+9. Call-to-action.
+10. Footer with privacy and safety information.
+
+The landing page should immediately communicate what Uraan does and whom it serves.
+
+---
+
+# 17. DATABASE DESIGN
+
+Create appropriate database collections or tables for:
+
+- Users.
+- BeneficiaryProfiles.
+- Assessments.
+- PersonalizedPlans.
+- AssistanceApplications.
+- Donors.
+- Pledges.
+- Campaigns.
+- Organizations.
+- OrganizationVerifications.
+- Courses.
+- CourseModules.
+- Lessons.
+- Enrollments.
+- QuizResults.
+- Certificates.
+- Opportunities.
+- SavedOpportunities.
+- SupportResources.
+- Notifications.
+- ChatSessions.
+- ImpactMetrics.
+- AdminActions.
+
+Use unique identifiers, timestamps, ownership fields, validation and appropriate relationships.
+
+Implement:
+- Secure read/write permissions.
+- Role-based authorization.
+- Data ownership checks.
+- Input validation.
+- Protection against unauthorized access.
+- Safe handling of user-generated content.
+- Audit logs for sensitive administrative actions.
+
+Do not store passwords directly.
+
+Do not expose private information through client-side queries.
+
+Do not use real beneficiary information in seeded demo data.
+
+---
+
+# 18. DEMO MODE AND SAMPLE DATA
+
+The hackathon judges must be able to explore the entire platform without requiring real NGO partnerships or financial transactions.
+
+Create realistic fictional demo data.
+
+Include:
+
+- At least 5 fictional beneficiary profiles.
+- At least 3 donor profiles.
+- At least 3 fictional NGO organizations.
+- At least 10 learning courses.
+- At least 12 sample lessons.
+- At least 10 job or income opportunities.
+- At least 5 assistance campaigns.
+- At least 8 support resource entries, clearly identifying which are verified and which are illustrative.
+- Sample assistance applications in different statuses.
+- Sample learning progress records.
+- Sample impact statistics.
+
+Clearly label fictional and simulated information.
+
+Create convenient demo access for each role:
+
+- Beneficiary.
+- Donor.
+- NGO.
+- Administrator.
+
+Provide demo credentials in the README and on an appropriate demo access screen.
+
+Use a safe local demo authentication mechanism if real authentication is not configured.
+
+Never expose production administrator credentials in client code.
+
+---
+
+# 19. SECURITY, PRIVACY AND ETHICAL REQUIREMENTS
+
+This application supports potentially vulnerable users. Security and dignity are essential product requirements.
+
+Implement the following:
+
+1. Data minimization.
+2. Secure authentication.
+3. Role-based authorization.
+4. Private beneficiary records.
+5. Donor data isolation.
+6. Organization verification.
+7. Secure API key handling.
+8. Input validation.
+9. Protection against common web vulnerabilities.
+10. Consent-based data processing.
+11. Account deletion requests.
+12. Clear privacy policies.
+13. Secure administrative actions.
+14. Audit logs.
+15. Safe AI behavior.
+16. No public survivor directory.
+17. No public abuse disclosures.
+18. No real financial transactions in demo mode.
+
+Never use beneficiary data for advertising, public rankings, or donor targeting.
+
+Do not make AI the final decision-maker for assistance eligibility.
+
+Provide human review and an appeal or reconsideration mechanism.
+
+Clearly explain the difference between demo mode and a production-ready deployment.
+
+---
+
+# 20. TESTING AND QUALITY ASSURANCE
+
+Before declaring the project complete, test every major workflow.
+
+### Registration and authentication
+- User registration.
+- Login.
+- Logout.
+- Invalid credentials.
+- Role-based dashboard access.
+
+### Beneficiary workflows
+- Profile creation.
+- Needs assessment.
+- AI recommendations.
+- Course enrollment.
+- Lesson completion.
+- Opportunity search.
+- Saved opportunities.
+- Assistance application.
+- Application status tracking.
+
+### Donor workflows
+- Campaign browsing.
+- Simulated pledges.
+- Pledge history.
+- Impact dashboard.
+
+### NGO workflows
+- Organization registration.
+- Verification requests.
+- Program management.
+
+### Administrator workflows
+- Application review.
+- User management.
+- Organization verification.
+- Course management.
+- Opportunity management.
+- Resource management.
+- Analytics.
+
+### Additional testing
+- Mobile responsiveness.
+- Form validation.
+- Empty states.
+- Error states.
+- Loading states.
+- Data persistence.
+- Authorization.
+- Navigation.
+- Accessibility.
+
+Fix all critical errors discovered during testing.
+
+Do not mark a feature complete if its main user flow is broken.
+
+---
+
+# 21. FINAL DELIVERABLES
+
+Deliver the following:
+
+1. Complete working web application.
+2. Professional landing page.
+3. Functional authentication and role-based dashboards.
+4. Working beneficiary needs assessment.
+5. Gemini-powered personalized recommendation engine.
+6. Functional learning management module.
+7. Employment and opportunity marketplace.
+8. Financial assistance and donor demo workflow.
+9. NGO and support resource directory.
+10. AI empowerment assistant.
+11. Impact analytics dashboard.
+12. Administrator management system.
+13. Responsive mobile and desktop layouts.
+14. Seeded demo data.
+15. README with installation instructions.
+16. Environment variable documentation.
+17. Database schema and security rules.
+18. Demo credentials.
+19. Clear deployment instructions.
+20. A list of features that require external credentials or real-world partnerships.
+
+---
+
+# 22. FINAL DEVELOPMENT INSTRUCTIONS
+
+Follow these instructions strictly:
+
+- Build the actual application, not just a proposal.
+- Do not stop after generating the landing page.
+- Do not leave navigation links broken.
+- Do not create buttons without functionality.
+- Do not use meaningless placeholder text.
+- Do not display fake real-world organizations or job listings.
+- Do not pretend simulated payments are real.
+- Do not hardcode sensitive credentials.
+- Do not expose beneficiary data.
+- Do not omit any of the specified user roles.
+- Do not omit the administrator dashboard.
+- Do not omit the AI recommendation engine.
+- Do not sacrifice mobile usability.
+- Do not claim security features that have not actually been implemented.
+
+Prioritize a complete, stable and usable MVP over unnecessary complexity.
+
+If implementation limits prevent a particular integration, provide a working demo alternative and document the limitation.
+
+Start by creating the complete application architecture, then implement the pages, backend, database, authentication, AI features, dashboards, and workflows.
+
+Run the application, test all major user journeys, identify errors, and fix them before presenting the final result.
+
+At the end, provide:
+- A concise summary of completed functionality.
+- The project structure.
+- Instructions for running the application.
+- Required API credentials.
+- Demo login details.
+- Deployment instructions.
+- Any remaining limitations.
+
+**The final product must be a functional social-impact technology MVP that demonstrates how Uraan helps women progress from financial vulnerability towards skills development, income generation, and greater economic independence.**
